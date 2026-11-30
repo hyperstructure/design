@@ -78,9 +78,13 @@ Inline in the tab, raised, scrolled into view, the direction focused. Top to bot
    radio cards, "{project}" ("It works in this project's sessions, settings and repositories.") and "All of
    {workspace}" ("Every project of the workspace, from this one: it starts sessions in any and creates new ones.").
 4. **What it may do**: a list of checkboxes, each a label and a line. The first, *Start and steer sessions*, is checked
-   and disabled ("Always"), on a sunken background: what it always does is shown, not hidden. Then the powers, *Merge
-   pull requests* first ("Its sessions merge their own once checks pass and the work is done, so the next builds on it.
-   Repositories' rules still apply."): fctl's note on each session's task asks it to, or to leave merging to people.
+   and disabled ("Always"), on a sunken background: what it always does is shown, not hidden. Then the powers, *Manage
+   people's sessions* first, as it widens the row above it ("Those people start here, as its own: it hears as one ends
+   its turn, asks or fails, and messages it to see its work merged. They stay theirs, on their Claude plans, and what
+   they ask wins."), the one power a new autopilot goes without: people choose it, as its messages reach sessions they
+   started and spend their plans. Then *Merge pull requests* ("Its sessions merge their own once checks pass and the
+   work is done, so the next builds on it. Repositories' rules still apply."): fctl's note on each session's task asks
+   it to, or to leave merging to people.
    Under the list, what it never does: "Never: people and their roles, access tokens, runners, GitHub accounts,
    deleting projects."
 5. **It checks in** (Every 15 minutes … Once a day; "At least: it wakes sooner when something needs it.") and **It
@@ -171,7 +175,9 @@ note in Markdown, and an × to remove it (shown on hover, always on touch).
   waiting for a message first (all of them when there are more), then "Show 3 more" for the rest of the 20 newest.
 - **How it works**: the configuration as sentences: "Checks in every hour, and runs up to 3 sessions at once",
   "Starts and steers sessions, which merge their pull requests; change settings, set up schedules" (or "which leave
-  merging to people"), "Stays on Ada's subscription when others change or resume it" ("your" for its owner) where its
+  merging to people"), "Manages the sessions people start in the project too" ("in the workspace's projects" for a
+  workspace's) on a line of its own where people gave it that power, rather than among the powers after its sessions,
+  "Stays on Ada's subscription when others change or resume it" ("your" for its owner) where its
   owner keeps it, "Thinks with Opus at high effort", and when a fresh session takes over from its own: "A fresh session
   takes over after 12 hours", or "at 250K tokens of context, or after 12 hours", then, quieter, how full its session is
   now (" · its session holds 180K").
@@ -335,9 +341,9 @@ says whose subscription it runs on, and a plan at its limit shows there.
 - **Paused by fctl**: the reason is the control plane's sentence ("It acts as its owner, who no longer manages Shop:
   someone who does takes it over."), shown as the header's line and logged. It says "its owner" rather than a name, and
   people's lines in the log name them as it's read ("{who} resumed it"), so that a name leaves with its account.
-- **Someone else's subscription**: changing how much it works, resuming or taking it over says it runs on yours from
-  then on, as schedules do (a banner in the settings dialog before Save), and the toast after says what the control
-  plane decided.
+- **Someone else's subscription**: changing how much it works (giving it people's sessions to manage among it, which
+  wakes it for each of theirs), resuming or taking it over says it runs on yours from then on, as schedules do (a
+  banner in the settings dialog before Save), and the toast after says what the control plane decided.
 - **A fresh session takes over**: the settings dialog (*How it works*), after *Its own sessions think with*, has a
   Select: "After 12 hours" ("Whatever its context holds"), "At 150K / 250K / 400K tokens of context" and "At another
   size" (each "Or after 12 hours"), the last with a Tokens Input beside it (typed as 200K, 200000 or 0.2M). Its line
