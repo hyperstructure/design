@@ -123,7 +123,7 @@ circle with the number in mono 11.5 px, a 14.5 px medium title, a 13.5 px `ink-3
   shown once and lets the machine run sessions: keep it private.", the two commands (the second with the token), and
   "It shows up here as online within seconds. Add it to your other workspaces from their Runners tab."
 
-**Sessions in AWS Lambda microVMs** (`MicrovmsSection`). Most workspaces
+**Sessions in AWS Lambda microVMs** (`MicrovmsSection`, since hyperstructure/fctl#665). Most workspaces
 won't have one, so the section explains itself first and stays out of the way below the pools, unless the workspace
 makes them its sessions' first choice (the runner's settings, not the page's order).
 
