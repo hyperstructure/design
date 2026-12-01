@@ -123,79 +123,6 @@ circle with the number in mono 11.5 px, a 14.5 px medium title, a 13.5 px `ink-3
   shown once and lets the machine run sessions: keep it private.", the two commands (the second with the token), and
   "It shows up here as online within seconds. Add it to your other workspaces from their Runners tab."
 
-**Sessions in AWS Lambda microVMs** (`MicrovmsSection`, since hyperstructure/fctl#665). Most workspaces
-won't have one, so the section explains itself first and stays out of the way below the pools, unless the workspace
-makes them its sessions' first choice (the runner's settings, not the page's order).
-
-- **Beside the heading, the life of a session's microVM, drawn** (`Lifecycle`, `aria-hidden`; a 300 px column from
-  768 px, under the text on phones): three stages on `canvas` cards in a `surface` frame, "At work" (an accent dot
-  with its glow: "the session's agent, in a microVM of its own"), "Suspended" (a blue moon: "memory and disk kept ·
-  no compute", and in blue "▷ a message resumes it in a second or two") and "Gone" (a dashed card with a dashed
-  circle: "its snapshot kept: a message carries the session on in a new one", or, where the workspace keeps no
-  snapshots, "a message starts the session again in a new one"), with the settings' whiles between them as arrows:
-  "↓ 90 seconds with nothing running", "↓ 1 hour suspended". The whiles are the first runner's settings where those
-  who see them do, else the defaults.
-- **The lead** says the same in a paragraph, with the same whiles, and what happens after the let-go: "A runner can run
-  each of {workspace}'s sessions in a microVM of its own, in your AWS account. A session's microVM suspends once it has
-  waited 90 seconds with nothing running, and costs no compute while it waits for CI or for you: a message resumes it
-  as it was, in a second or two. After 1 hour suspended it goes, and the next message carries the session on in a new
-  microVM, with its conversation and the work it hadn't pushed." Where the workspace keeps no snapshots: "…starts the
-  session again in a new microVM, from its task and branch: {workspace} keeps no snapshots."
-- **Each runner of them, a card** (`MicrovmCard`, `rounded-xl`, `bg-surface/40`, like a pool's): from 640 px a 32 px
-  `accent-soft` circle with a box; the name, its dot (accent with its glow online, amber draining, red disabled, grey
-  away) and state word; then **a pip for each microVM it may have** (`FleetBar`, 8 × 12 px, 3 px apart, `role="img"`
-  with the counts as its label): running in the accent, changing in a pulsing accent, suspended with a session in
-  blue, warm in grey, free as empty `sunken` boxes; past 40, one bar of the same colors. Then two lines of facts
-  (`Meta`), each fact whole, so that a phone wraps between them, never inside one: "3 running · 1 suspended · 2 warm
-  · 14 free of 20", then "AWS Lambda in us-east-1 · fctl-sandbox · 2 GiB, 1 vCPU", with "building its image" in blue
-  or "its image can't run" in amber when so, and "seen 5m ago" when away. What stops it, as its host says, in amber
-  under them ("AWS refused running a microVM: the host's role lacks a permission…"), and while it has no settings,
-  "Its microVMs have no settings yet: until they do, it runs no sessions." in amber, with **Set up** as the primary
-  button for those who manage it; **Open** otherwise, and the runner's ⋯ menu.
-- **While the workspace has none, how to set one up** (`MicrovmSetup`): "To run sessions in microVMs", "One host runs
-  them all, on a machine that may manage your account's microVMs: an EC2 instance or an ECS task with a role, or any
-  machine with AWS keys. Nothing reaches it from outside.", then three steps as in **The setup steps**: "Give the
-  machine's role what it needs" (the IAM policy in a CodeBox, `hostPolicy`), "Install fctl there, and its host for
-  {workspace}" (`fctl login …`, `fctl host install --driver lambda --workspace {slug}`, then the enrollment token and
-  `[lambda] role_arn` as the questions that lead to them), "Choose its image, size and whiles" (to a member: who
-  chooses them), with "The guide" to fctl.sh's.
-
-**A runner's microVMs** open in a wide sheet (`MicrovmsSheet`, `Sheet wide`: 520 px from 768 px, where its settings
-take two columns), titled "{runner}'s microVMs", "AWS Lambda in us-east-1 · account 123456789012", read again every 3
-seconds while open, since its host says what changed within seconds:
-
-- The pips again, larger (10 × 16 px), and a legend that counts each color ("■ 1 running ■ 1 suspended ■ 1 warm
-  ■ 8 free · of 10 at most"; running and free always, the others when there are some), and what stops it in a warn
-  Banner.
-- **Its image** on a `canvas` card: a cloud with a cog (accent ready, blue building, amber else), "fctl-sandbox · 3.0
-  · fctl 0.40.0 · arm64", "2 GiB, 1 vCPU, bursting to 8 GiB, 4 vCPUs · 32 GB of disk", and its state, live:
-  "Ready", "Lambda builds it for fctl 0.41.0: sessions run on the version before meanwhile" (blue, with a spinner),
-  or why it can't run.
-- **Its microVMs**, sessions at work first, those that wait next, warm ones last: a 24 px icon (accent dot running,
-  blue moon suspended, a sparkle warm, a spinner while changing), the session as a link ("playground#4 Retry failed
-  uploads") or "Waiting for a session", and a phrase of what it does ("Running for 5m", "Warm, just started",
-  "Suspended for 3m · goes in 55 min") with the first 12 characters of its id in mono, whole in a tooltip; at the
-  right, a 56 px bar of how much of its 8 hours it has had, amber past 85%.
-- **Its host's AWS policy**, for those who manage it: the policy for its region, account, bucket and roles behind
-  "Show it", open by itself, with its words in amber, while AWS refuses the host something.
-- **Its settings**, for those who manage it (a member reads them in a sentence, `settingsWords`): when and by whom
-  they were saved and what saving does ("Its host runs new microVMs with what you save here; those that run keep
-  theirs until they go."); the image as two cards of a radio group (`Choice`: "fctl builds it", "From the sandbox
-  image, in your account, again as fctl updates." or "One of yours", "Built from fctl's template: `fctl host
-  microvm-image`."), the bucket and build role, or the ARN and version; size and architecture (Selects, disabled for
-  an image of your own, whose version says its size); "Suspend after" and "Let it go after" as Selects of presets
-  with the default marked ("The default: time for CI to report"); Warm and At most at once; "Run sessions here first"
-  as a Switch with what it does; "Network, role, encryption and logs" behind a link until one is set (egress
-  connectors a line each, the execution role with its warning: "Agents in its microVMs can use its permissions: give
-  it only what they should have. None: no AWS credentials in them."). Under them, live, the whole of it in a sentence
-  on `sunken` ("Each session runs in a microVM of 2 GiB, 1 vCPU, which bursts to 8 GiB, 4 vCPUs as it needs. It
-  suspends once the session has waited 90 seconds with nothing running, and goes 1 hour later: a message before then
-  resumes it as it was, one after carries the session on in a new one. 2 microVMs wait warm for new sessions, of 20
-  at most."). The form checks what the server checks (`settingsProblem`) and says it under the field once Save is
-  pressed, with `noValidate`, so the browser's own bubbles never show; the server's field errors go under theirs. Save
-  toasts "Saved: {runner}'s host runs new microVMs with these". What another manager saves meanwhile shows, unless
-  this one changed something.
-
 **Pools.** A pool is an enrollment token and the runners it enrolled, which carry its labels and follow its
 placement. The paragraph says what they're for before what they are: "For machines that autoscaling creates, or that
 you set up without signing in on them: each enrolls itself with its pool's enrollment token, and gets a token of its
@@ -290,6 +217,79 @@ A footnote says what follows: "Its runners show under it on this tab as they enr
 what a lower limit does ("Fewer than it has removes none: it enrolls no more until some go."). The dialog's sentence
 says what follows: "Its runners carry the new labels and follow the new placement at once; the sessions they run
 carry on." The toast says the result: "AWS large's runners carry the labels aws and large, and pack sessions".
+
+**Sessions in AWS Lambda microVMs** (`MicrovmsSection`, since hyperstructure/fctl#665). Most workspaces
+won't have one, so the section explains itself first and stays below the pools, before the snapshots. A runner set
+to go first changes which runner takes the workspace's sessions, not where the section is.
+
+- **Beside the heading, the life of a session's microVM, drawn** (`Lifecycle`, `aria-hidden`; a 300 px column from
+  768 px, under the text on phones): three stages on `canvas` cards in a `surface` frame, "At work" (an accent dot
+  with its glow: "the session's agent, in a microVM of its own"), "Suspended" (a blue moon: "memory and disk kept ·
+  no compute", and in blue "▷ a message resumes it in a second or two") and "Gone" (a dashed card with a dashed
+  circle: "its snapshot kept: a message carries the session on in a new one", or, where the workspace keeps no
+  snapshots, "a message starts the session again in a new one"), with the settings' whiles between them as arrows:
+  "↓ 90 seconds with nothing running", "↓ 1 hour suspended". The whiles are the first runner's settings where those
+  who see them do, else the defaults.
+- **The lead** says the same in a paragraph, with the same whiles, and what happens after the let-go: "A runner can run
+  each of {workspace}'s sessions in a microVM of its own, in your AWS account. A session's microVM suspends once it has
+  waited 90 seconds with nothing running, and costs no compute while it waits for CI or for you: a message resumes it
+  as it was, in a second or two. After 1 hour suspended it goes, and the next message carries the session on in a new
+  microVM, with its conversation and the work it hadn't pushed." Where the workspace keeps no snapshots: "…starts the
+  session again in a new microVM, from its task and branch: {workspace} keeps no snapshots."
+- **Each runner of them, a card** (`MicrovmCard`, `rounded-xl`, `bg-surface/40`, like a pool's): from 640 px a 32 px
+  `accent-soft` circle with a box; the name, its dot (accent with its glow online, amber draining, red disabled, grey
+  away) and state word; then **a pip for each microVM it may have** (`FleetBar`, 8 × 12 px, 3 px apart, `role="img"`
+  with the counts as its label): running in the accent, changing in a pulsing accent, suspended with a session in
+  blue, warm in grey, free as empty `sunken` boxes; past 40, one bar of the same colors. Then two lines of facts
+  (`Meta`), each fact whole, so that a phone wraps between them, never inside one: "3 running · 1 suspended · 2 warm
+  · 14 free of 20", then "AWS Lambda in us-east-1 · fctl-sandbox · 2 GiB, 1 vCPU", with "building its image" in blue
+  or "its image can't run" in amber when so, and "seen 5m ago" when away. What stops it, as its host says, in amber
+  under them ("AWS refused running a microVM: the host's role lacks a permission…"), and while it has no settings,
+  "Its microVMs have no settings yet: until they do, it runs no sessions." in amber, with **Set up** as the primary
+  button for those who manage it; **Open** otherwise, and the runner's ⋯ menu.
+- **While the workspace has none, how to set one up** (`MicrovmSetup`): "To run sessions in microVMs", "One host runs
+  them all, on a machine that may manage your account's microVMs: an EC2 instance or an ECS task with a role, or any
+  machine with AWS keys. Nothing reaches it from outside.", then three steps as in **The setup steps**: "Give the
+  machine's role what it needs" (the IAM policy in a CodeBox, `hostPolicy`), "Install fctl there, and its host for
+  {workspace}" (`fctl login …`, `fctl host install --driver lambda --workspace {slug}`, then the enrollment token and
+  `[lambda] role_arn` as the questions that lead to them), "Choose its image, size and whiles" (to a member: who
+  chooses them), with "The guide" to fctl.sh's.
+
+**A runner's microVMs** open in a wide sheet (`MicrovmsSheet`, `Sheet wide`: 520 px from 768 px, where its settings
+take two columns), titled "{runner}'s microVMs", "AWS Lambda in us-east-1 · account 123456789012", read again every 3
+seconds while open, since its host says what changed within seconds:
+
+- The pips again, larger (10 × 16 px), and a legend that counts each color ("■ 3 running ■ 1 suspended ■ 2 warm
+  ■ 14 free · of 20 at most", the card's runner; running and free always, the others when there are some), and what stops it in a warn
+  Banner.
+- **Its image** on a `canvas` card: a cloud with a cog (accent ready, blue building, amber else), "fctl-sandbox · 3.0
+  · fctl 0.40.0 · arm64", "2 GiB, 1 vCPU, bursting to 8 GiB, 4 vCPUs · 32 GB of disk", and its state, live:
+  "Ready", "Lambda builds it for fctl 0.41.0: sessions run on the version before meanwhile" (blue, with a spinner),
+  or why it can't run.
+- **Its microVMs**, sessions at work first, those that wait next, warm ones last: a 24 px icon (accent dot running,
+  blue moon suspended, a sparkle warm, a spinner while changing), the session as a link ("playground#4 Retry failed
+  uploads") or "Waiting for a session", and a phrase of what it does ("Running for 5m", "Warm, just started",
+  "Suspended for 3m · goes in 55 min") with the first 12 characters of its id in mono, whole in a tooltip; at the
+  right, a 56 px bar of how much of its 8 hours it has had, amber past 85%.
+- **Its host's AWS policy**, for those who manage it: the policy for its region, account, bucket and roles behind
+  "Show it", open by itself, with its words in amber, while AWS refuses the host something.
+- **Its settings**, for those who manage it (a member reads them in a sentence, `settingsWords`): when and by whom
+  they were saved and what saving does ("Its host runs new microVMs with what you save here; those that run keep
+  theirs until they go."); the image as two cards of a radio group (`Choice`: "fctl builds it", "From the sandbox
+  image, in your account, again as fctl updates." or "One of yours", "Built from fctl's template: `fctl host
+  microvm-image`."), the bucket and build role, or the ARN and version; size and architecture (Selects, disabled for
+  an image of your own, whose version says its size); "Suspend after" and "Let it go after" as Selects of presets
+  with the default marked ("The default: time for CI to report"); Warm and At most at once; "Run sessions here first"
+  as a Switch with what it does; "Network, role, encryption and logs" behind a link until one is set (egress
+  connectors a line each, the execution role with its warning: "Agents in its microVMs can use its permissions: give
+  it only what they should have. None: no AWS credentials in them."). Under them, live, the whole of it in a sentence
+  on `sunken` ("Each session runs in a microVM of 2 GiB, 1 vCPU, which bursts to 8 GiB, 4 vCPUs as it needs. It
+  suspends once the session has waited 90 seconds with nothing running, and goes 1 hour later: a message before then
+  resumes it as it was, one after carries the session on in a new one. 2 microVMs wait warm for new sessions, of 20
+  at most."). The form checks what the server checks (`settingsProblem`) and says it under the field once Save is
+  pressed, with `noValidate`, so the browser's own bubbles never show; the server's field errors go under theirs. Save
+  toasts "Saved: {runner}'s host runs new microVMs with these". What another manager saves meanwhile shows, unless
+  this one changed something.
 
 **Where sessions' snapshots go** (`SnapshotsSection`, `#snapshots`): the tab's last section, for everyone, because
 the choice it explains is made on the runners themselves (`[snapshots] url` in host.toml), not by a switch. A 20 px
