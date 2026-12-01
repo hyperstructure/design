@@ -491,7 +491,8 @@ owner shows it by rendering it, and stops on `onClose`, once it has slid away.
 
 **Anatomy.** On phones, along the bottom, as tall as what it holds (up to 88% of the screen, and at
 least 40 px short of it), with 18 px top corners, a 36 × 5 px grab handle and an upward shadow; from
-768 px, along the right, 340 px wide and the screen's height. The header (19 px title, description,
+768 px, along the right, 340 px wide (520 px with `wide`, for a form in two columns, such as a runner's
+microVMs and their settings) and the screen's height. The header (19 px title, description,
 a 44 px close target around a 28 px circle) stays; the body scrolls, contained, clear of the home
 indicator.
 

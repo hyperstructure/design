@@ -896,7 +896,12 @@ at its foot):
   link, then the switch to the other view.
 
 The notes beside the status pill (`lib/status.ts`) come most pressing first: "Reconnecting…", the stall, the disk,
-when a paused session resumes, then the status's reason; a phone has room for the first. A note leaves out the word
+when a paused session resumes, "microVM suspended", then the status's reason; a phone has room for the first. The
+suspended note is calm, as a session that waits is: `ink-3`, after a 12 px blue moon, while the session is idle and
+its runner suspended its microVM, and its tooltip says what that means: "Its microVM is suspended while the session
+waits with nothing running, and costs no compute. A message resumes it as it was, in a second or two. In 55 min it
+goes, and a message after that carries the session on in a new microVM." The message box says it too ("Message the
+agent (its microVM resumes for it)…"), and the details' runner row has the moon instead of its dot, and "· suspended". A note leaves out the word
 the pill says already (`besidePill`): "Stopped · after being idle", "Stopping · studio is draining". Until fctl#570 the
 header said "Stopped · Stopped after being idle". Lists, which show the reason without the pill, keep it whole.
 
