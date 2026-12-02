@@ -183,18 +183,24 @@ into a log.
   away from its line, rather than into it.
 - **Only where the minute changes.** A time shows where its minute differs from
   the line's before it; through a busy minute the margin stays quiet. The
-  others show where the pointer rests on their line, and the line's time
-  brightens to `ink-3`. A message's card says when it came itself and has no
-  time in the margin, but the times after it go on from its minute. Screen
-  readers hear only the times that show.
+  others show where the pointer rests on their line, or where the keyboard's
+  focus is in it, and the line's time brightens to `ink-3`. A person's card
+  that opens a turn says when it came in its header and has no time in the
+  margin, but the times after it go on from its minute. fctl's messages that
+  open a turn (a review, a follow-up, a ticket, Slack) keep the transcript's
+  look rather than a card's, so theirs is in the margin like any line's.
+  Screen readers hear only the times that show.
 - **The day** (10.5 px, `ink-3`, medium) goes above the first time of each day,
   and above the transcript's first when that isn't today: times alone would
   read 23:58 then 00:03 as five minutes apart in the same night, which they
-  are, but not which night.
+  are, but not which night. It rides with its time, which always leads (its
+  minute is new): it shows wherever the times that lead show, and on a phone
+  comes in with the swipe.
 - **The moment in full** is its tooltip, to the second: "Wed 2 Dec 2026,
   14:32:07". Each is a `<time>` with its `datetime`.
-- **A 12-hour clock** sets the time of day smaller (9.5 px), in the locale's
-  order ("2:32 PM", "午後2:32"), and the margin is wider for it.
+- **A 12-hour clock** sets its AM or PM ("PM", "午後") smaller, 9.5 px, beside
+  the digits in the locale's order ("2:32 PM", "午後2:32"), and the margin is
+  wider for it.
 - **A run that opens** gives each of its steps after the first a time of its
   own, beside the step's icon but in the same column as the rows': the run's
   line has the first's.
@@ -205,6 +211,10 @@ into a log.
   it, so that the rail, the cards and the message box still line up.
 - **Arrivals**: a line that comes while the reader watches fades its time in as
   its thread draws to it.
+- **A touch screen wide enough for the margin** (a tablet, 768 px and up) shows
+  the times that lead, and no more: the repeated ones say nothing the time
+  above them didn't, and with no pointer to rest, nothing shows them, nor the
+  full moment. The swipe is only where there is no margin, below 768 px.
 - **On a phone** there is no margin. The times wait past the right edge, and a
   finger that swipes the transcript left draws them in, as Messages does: the
   transcript follows the finger as far as the times are wide, then gives a
