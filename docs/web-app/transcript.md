@@ -479,7 +479,8 @@ than snapping narrower: the connection (its name, else its kind once, then "used
 runs out), "Continue the session on it now: Claude picks up the same conversation, and messages from then on run on it
 too.", [Not now] [Continue the session]. Continuing takes the session over (`POST /sessions/{id}/take-over`), or
 resumes a failed one; the transcript then shows it set up again. Opened from a /login while no refusal stands, the
-dialog is "Connect Claude", and doesn't say Claude refused anything.
+dialog is "Connect Claude", and doesn't say Claude refused anything. Where the session wouldn't move to the new
+connection, it still says "Claude is connected", with it and "New sessions run on it.", rather than stay on the ways.
 
 **Someone else's subscription.** "Ada can connect Claude again in their settings, or you can continue the session
 on your own subscription.", with the same two steps for whoever may message it: connect your Claude (done already
@@ -501,12 +502,17 @@ doesn't work in a session" (info, a log-in icon), "Claude Code signs in with the
 session, from Settings → Claude. To sign it in again, connect Claude there, then continue the session on the new
 connection.", [Connect Claude], and Claude Code's words under it.
 
-**Edges.** The session runs on a connection the reader chose for its workspace, still marked working, and their new
-one is only the default: the second step sends them to Settings → Workspaces to choose it there, since taking over
-moves a session to the workspace's connection. The page doesn't know which connection it runs on (another person's
-session; control planes before `claude_connection`): it calls it a Claude connection, and counts a connection made
-after the refusal as the new one. Review agents' sessions and an autopilot's own show no steps: they move with what
-they work for. Finding in the page finds Claude Code's words, in the card or in a folded line, which opens.
+**Edges.** The session runs on a connection the reader chose for its workspace, still marked working, while another
+of theirs works: the first step is ticked off with that one ("Another of your connections works"), and the second
+sends them to Settings → Workspaces to choose it there, since taking over moves a session to the workspace's
+connection; the line over the box says "Choose another", which opens the dialog with the same. That holds only while
+the refusal stands: choosing a connection for a workspace is no problem otherwise. The connection it ran on was
+removed (the session's own request names none of the reader's): it continues on the workspace's connection like any
+other. The page doesn't know which connection it runs on (another person's session): it calls it a Claude
+connection, and counts a connection made after the refusal as the new one. Only the session's own thread settles a
+refusal: a subagent's reply may come from before it. Review agents' sessions and an autopilot's own show no steps:
+they move with what they work for. Finding in the page finds Claude Code's words, in the card or in a folded line,
+which opens.
 
 **Building one like it.** Say what most likely happened in the heading and why the obvious move (a message, the
 command the tool asks for) won't work; number the way out and tick it off from real state; do the fix where the
