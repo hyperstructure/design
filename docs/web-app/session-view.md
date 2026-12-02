@@ -86,17 +86,20 @@ reader reads a word of the transcript.
 ## A turn
 
 ```
-╭─────────────────────────────────────────────╮
-│ (Ada) Ada Lovelace  08:52                 ⧉ │   the ask card
-│ Fix the flaky login test. It fails on CI.   │
-╰┬────────────────────────────────────────────╯
- │ ⬡ Sandbox ready in 183 ms                       milestones
- │ I'll look at the test first.                    what the agent said
- │ ▣ Ran 7 commands, searched for 4 patterns  3 s  a run of calls
- │ ▣ Edit login.test.ts           +3 −1             a call
- │ The test waits for the redirect now.
- ◎ Finished in 1m 5s   14 steps   Edited 2 files +12 −3 ⌄   ⋯   the outcome
+      ╭─────────────────────────────────────────────╮
+      │ (Ada) Ada Lovelace  08:52                 ⧉ │   the ask card
+      │ Fix the flaky login test. It fails on CI.   │
+      ╰┬────────────────────────────────────────────╯
+       │ ⬡ Sandbox ready in 183 ms                       milestones
+08:53  │ I'll look at the test first.                    what the agent said
+       │ ▣ Ran 7 commands, searched for 4 patterns  3 s  a run of calls
+08:55  │ ▣ Edit login.test.ts           +3 −1             a call
+       │ The test waits for the redirect now.
+08:57  ◎ Finished in 1m 5s   14 steps   Edited 2 files +12 −3 ⌄   ⋯   the outcome
 ```
+
+The times at the left are [when each line came](#when-each-line-came), in the
+margin.
 
 ### The ask card
 
@@ -163,6 +166,74 @@ clipboard on plain http and without focus.
 When the next turn came half an hour or more later, a line between them says
 so: "35 minutes later", "8 hours later", "2 days later", with hairlines fading
 in from both sides and the exact time on hover.
+
+### When each line came
+
+People go back through a session to see about when something happened: when
+the tests first failed, how long the agent was on a file, what it was doing at
+half past two. Each line says when it came (`components/session/times.tsx`,
+the looks in `styles/app.css`, `.row-time`), without the transcript turning
+into a log.
+
+- **On a computer, in the margin** left of the rail: 11 px tabular figures,
+  right-aligned 12 px from the rail so that minutes line up, each at the middle
+  of its line's first line (its icon in the rail, or the first line of the
+  agent's words). Each is anchored by its right edge: one longer than its clock
+  keeps room for (a locale's longer time of day) grows to the left, away from
+  its line, rather than into it.
+- **Quieter than the quietest ink**: `ink-4` a quarter of the way to the page,
+  15% on the light page, where `ink-4` is quieter already. The times are there
+  to look up, not to read along.
+- **Only where the minute changes.** A time shows where its minute differs from
+  the line's before it; through a busy minute the margin stays quiet. The
+  others show where the pointer rests on their line, or where the keyboard's
+  focus is in it, and the line's time brightens to `ink-3`. A person's card
+  that opens a turn says when it came in its header and has no time in the
+  margin, but the times after it go on from its minute. fctl's messages that
+  open a turn (a review, a follow-up, a ticket, Slack) keep the transcript's
+  look rather than a card's, so theirs is in the margin like any line's.
+  Screen readers hear only the times that show.
+- **The day** (10.5 px, `ink-3`, medium) goes above the first time of each day,
+  and above the transcript's first when that isn't today: times alone would
+  read 23:58 then 00:03 as five minutes apart in the same night, which they
+  are, but not which night. It rides with its time, which always leads (its
+  minute is new): it shows wherever the times that lead show, and on a phone
+  comes in with the swipe.
+- **The moment in full** is its tooltip, to the second: "Wed 2 Dec 2026,
+  14:32:07". Each is a `<time>` with its `datetime`.
+- **A 12-hour clock** sets its AM or PM ("PM", "午後") smaller, 9.5 px, beside
+  the digits in the locale's order ("2:32 PM", "午後2:32"), and the margin is
+  wider for it.
+- **A run that opens** gives each of its steps after the first a time of its
+  own, beside the step's icon but in the same column as the rows': the run's
+  line has the first's.
+- **Room.** The column is at most 760 px, in the middle. Where its margin is
+  narrower than the times need (their width and 24 px), as on a laptop with
+  the sidebar and the details open, the column moves over by as much as the
+  margin falls short, and no more. The find bar and the message box move with
+  it, so that the rail, the cards and the message box still line up.
+- **Arrivals**: a line that comes while the reader watches fades its time in as
+  its thread draws to it.
+- **A touch screen wide enough for the margin** (a tablet, 768 px and up) shows
+  the times that lead, and no more: the repeated ones say nothing the time
+  above them didn't, and with no pointer to rest, nothing shows them, nor the
+  full moment. The swipe is only where there is no margin, below 768 px.
+- **On a phone** there is no margin. The times wait past the right edge, and a
+  finger that swipes the transcript left draws them in, as Messages does: the
+  transcript follows the finger as far as the times are wide, then gives a
+  little with resistance; every time shows, the repeated ones at 60%; letting
+  go slides it back (380 ms, `--ease-out`; at once where motion is reduced).
+  Only a leftward swipe that is more sideways than up or down: scrolling is
+  still the browser's, at once (`touch-action: pan-y pinch-zoom` on the list;
+  a `touchmove` listener that could cancel would make every scroll wait for the
+  page), the drawer still comes in from the left edge, what scrolls sideways
+  itself (code, diffs) keeps the finger, a finger that rested first is
+  selecting text, and the finger that swiped clicks nothing as it lets go.
+- **Placing them.** Each row's time is measured once its row is laid out, from
+  layout positions (`offsetTop`), not the screen's: a row that rises as it
+  comes would place its time 6 px low, where it was in the middle of rising.
+  A step's time needs no measuring: a run lays its steps out the same way each
+  time.
 
 ## Finding your way
 

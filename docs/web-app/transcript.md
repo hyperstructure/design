@@ -350,16 +350,21 @@ calls folds with them.
 ### A person's message (UserMessage in transcript.tsx)
 
 **Anatomy.** A head line: the author's 20 px avatar in the rail (fctl's mark for messages from
-fctl), their name, and, where the pointer rests on the message, the time and where it came from
-("18:40 · from the CLI", "· from the Claude app"). Under it a bubble from the text column: 14.5 px
+fctl), their name, and, where the pointer rests on the message, where it came from ("from the CLI",
+"from the Claude app"). When it came is in the margin on a computer, as every line's is ([when each
+line came](session-view.md#when-each-line-came)). Narrower than that, where a pointer can still
+rest on the message (a narrow window), the head line says it there too ("18:40 · from the CLI");
+on a phone, where nothing rests on it, the swipe draws it in with the other times. Under it a
+bubble from the text column: 14.5 px
 at line height 1.6, `bg-raised/50`, a hairline border, radius 18 px (`rounded-xl` in the tokens'
 scale) with the top left corner at 6 px, pointing at the author. Line breaks are kept as typed; long words break anywhere. Attached
 files follow: images 144 px tall and up to 320 px wide (`Thumbnail`), opening in the lightbox; videos as chips that play in a lightbox
 of their own (its arrow keys belong to the player); other files as chips that download.
 
-**States.** Sent but not stored yet: 70% opacity, "Sending…" in place of the time, images from
-their local previews. A schedule's run shows its task, then fctl's note on the run under a
-hairline, smaller and dimmer, behind a repeat icon.
+**States.** Sent but not stored yet: 70% opacity, "Sending…" in the head line where the pointer
+rests (in place of the time, where the head line has one), images from their local previews. A
+schedule's run shows its task, then fctl's note on the run under a hairline, smaller and dimmer,
+behind a repeat icon.
 
 **Whole, not clamped.** Only findings that fctl passed on in its older format (before such
 messages carried the review) are clamped to five lines, with "Show all" / "Show less". People's
@@ -383,8 +388,12 @@ muted "2 earlier findings still open", a line for each finding of an earlier rev
 have missed (its title linking to its thread, "Severity · lines · 1 reply", each part only where
 fctl could read it), then what fctl told the agent. A review that found nothing new while earlier
 findings are open reads "fctl's review agent found nothing new in fctl#12 at 3f2a1c9", with those
-alone. Times on these show where the pointer rests, and not at all on phones, where
-nothing rests and the time would take a line of its own.
+alone. When these came is in the margin on a computer, as every line's is, the ones that open a
+turn too: they keep the transcript's look, not a person's card with its own time. Their head line
+says it where the pointer rests only between a phone's width and a computer's, where the margin
+has no time; on a phone, where nothing rests and the time would take a line of its own, the swipe
+draws it in with the others. A comment a follow-up passed on in another minute than the message's
+keeps its own time under the pointer on a computer too: the margin says only the message's.
 
 ### Tickets (ticket.tsx)
 
@@ -938,9 +947,12 @@ reset in the same render rather than sliding away over the next session.
   `aria-keyshortcuts` where a global shortcut exists.
 - Images carry their file's name as `alt`; their links say "View <name>".
 - Touch: lines grow on coarse pointers; find and menu buttons are 44 px on phones. Hover styles
-  apply only where a pointer can hover, so times shown on hover never show on touch screens (and
-  are left out on phones where they would take a line); a chip's remove button, which would be an
-  invisible tap target there, always shows on touch screens.
+  apply only where a pointer can hover, so what shows on hover never shows on touch screens: the
+  transcript's times that lead are in the margin wherever there is one, and a phone's come with a
+  swipe; a chip's remove button, which would be an invisible tap target there, always shows on
+  touch screens.
+- The keyboard shows what the pointer does: where the focus is on a line (a link or a button in
+  it), the line's time shows as it does under the pointer.
 - The focus goes back where it came from when the find bar closes.
 - Lines that must survive forced colors are borders.
 
@@ -991,8 +1003,9 @@ activity". The others:
    at their first step up, and keep their line still when history loads above it.
 5. **One geometry for everything.** A 24 px rail, text at 34 px, threads hanging from icons, facts
    at the right: a long transcript reads as one calm column.
-6. **Quiet by default, detail on demand.** Times on hover, durations only when slow, outputs and
-   diffs a click away; the reader chooses how deep to go, and what they open stays open.
+6. **Quiet by default, detail on demand.** Times in the margin only where the minute changes, the
+   rest on hover, durations only when slow, outputs and diffs a click away; the reader chooses how
+   deep to go, and what they open stays open.
 7. **Calm, single-colored motion with a purpose.** Things arrive with a short rise, steps settle in
    order, signs of work shimmer in step in the accent; reduced motion keeps the meaning without the
    movement.
