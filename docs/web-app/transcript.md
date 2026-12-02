@@ -436,6 +436,13 @@ says "its link no longer works"; deleted, "deleted". Deleting asks first ("Its l
 for everyone, in pull requests too. This can't be undone.") and toasts "Deleted <name>".
 Retrospectives show as their card, described with the new view.
 
+**Building one like it** (messages, milestones, notices)
+
+- One short line per event, in a tone that matches its weight; a chevron only when it opens.
+- Show what came from elsewhere as it looks there (GitHub's comments, avatars and colors), with the
+  exact words the agent got a click away; never clamp what a person wrote.
+- Check every link and picture from the sandbox before it shows.
+
 ### A Claude connection Claude refused (claude-refused.tsx)
 
 **Purpose.** When Claude refuses the connection a session runs on (a login Claude ended, a long-lived token that ran
@@ -504,14 +511,6 @@ they work for. Finding in the page finds Claude Code's words, in the card or in 
 **Building one like it.** Say what most likely happened in the heading and why the obvious move (a message, the
 command the tool asks for) won't work; number the way out and tick it off from real state; do the fix where the
 problem shows, in a dialog, rather than send people elsewhere; keep the tool's own words a glance away.
-
-**Building one like it** (messages, milestones, notices)
-
-- One short line per event, in a tone that matches its weight; a chevron only when it opens.
-- Show what came from elsewhere as it looks there (GitHub's comments, avatars and colors), with the
-  exact words the agent got a click away; never clamp what a person wrote.
-- Check every link and picture from the sandbox before it shows.
-
 
 ## Live behavior
 
