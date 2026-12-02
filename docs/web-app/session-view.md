@@ -311,6 +311,11 @@ writing to it:
   default, else your newest. The session starts again at once; what the server
   refuses (your plan at its limit too, it runs on that connection already)
   comes back as a toast that says what to do.
+- Where Claude refused the connection it runs on, the transcript's card says
+  so and moves it in two steps, connect Claude again, then continue on the new
+  connection ([the transcript](transcript.md#a-claude-connection-claude-refused-claude-refusedtsx)),
+  and the menu offers *Continue on my subscription* for a session of yours whose
+  connection stopped working once another works.
 
 ## Only the conversation
 

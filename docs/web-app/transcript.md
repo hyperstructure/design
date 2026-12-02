@@ -418,6 +418,8 @@ put on and taken off (struck through), opening into what it posted, with "Open i
 | Turn | "Turn finished · 1m 4s" between hairlines that fade at both ends; "Turn ended · 12 s" in amber when it didn't succeed | 11.5 px, `ink-4` |
 | Claude Code started | "Claude Code 2.1.318 · claude-opus-5-5" | muted, sparkle |
 | Limit | "Usage limit reached (five hour) · resets 18:40" | warn |
+| Connection refused | A card in place of Claude Code's own words ([below](#a-claude-connection-claude-refused-claude-refusedtsx)); once something settled it, "Claude refused the session's Claude connection", which opens to them | error, key; muted once settled |
+| /login typed | "/login doesn't work in a session", where Claude Code's sign-in comes from, Connect Claude | info, log-in |
 | Interrupt | "Interrupted by <name>" | warn |
 | Remote Control | "Followable in the Claude apps · open", for the person whose subscription it runs on only | ok |
 | Plain notice | Its message, " (until 18:40)" when it has one | by level: info, warn, error |
@@ -433,6 +435,75 @@ pose as the agent, and a notice could otherwise name any address. Expired or fai
 says "its link no longer works"; deleted, "deleted". Deleting asks first ("Its link stops working
 for everyone, in pull requests too. This can't be undone.") and toasts "Deleted <name>".
 Retrospectives show as their card, described with the new view.
+
+### A Claude connection Claude refused (claude-refused.tsx)
+
+**Purpose.** When Claude refuses the connection a session runs on (a login Claude ended, a long-lived token that ran
+out or was revoked), Claude Code says so in a message of its own, as if it were the agent's: "Failed to authenticate.
+API Error: 401 OAuth access token is invalid.", or "Not logged in · Please run /login" when it had no credential it
+could use. Neither says what to do in fctl, the second asks for a command that doesn't work in a session, and people
+answered with "try to resume" and /login, which failed the same way: a message keeps a session on the connection it
+runs on. The page turns those words into what happened and the way on (lib/claude-refused.ts reads them: `error`
+`authentication_failed` and, from versions before it, Claude Code's own wording in a `<synthetic>` message only).
+
+**Anatomy.** A milestone on the rail, in red with a key: "Claude refused the session's Claude connection" ("Claude
+Code couldn't sign in to Claude" for no credential). Under it, set in to where words start, a card: `rounded-xl`,
+`border-danger/25`, the surface with a soft red wash fading down its top. In it:
+
+- The heading says what most likely happened, by the kind of connection, which the page knows when it's the reader's
+  own: "Your Claude login has most likely expired", "Your Claude token has most likely expired", "The Claude token on
+  your runners has most likely expired", "Your Claude connection has most likely expired"; someone else's, "Ada's
+  Claude connection has most likely expired".
+- A sentence of why, then why a message won't help: "Claude no longer accepts the login this session runs on: Claude
+  ends logins after a while. Messages to the agent fail the same way until the session moves to a connection that
+  works." (A token: "it ran out a year after claude setup-token made it, or it was revoked.")
+- Two steps, as Settings → Claude's guides draw them but smaller (20 px circles joined by a line, an accent check once
+  done): **Connect Claude again** ("Sign in with Claude, or connect a long-lived token, which lasts a year.",
+  [Connect Claude]) and **Continue the session on it** ("It starts again on the new connection, and Claude picks up
+  the same conversation."), faded until the first is done; then the first shows the new connection (its icon, name
+  and kind) and the second its button, [Continue the session] ([Resume the session] on a failed one, for its owner).
+- A footer, on `sunken`: "Claude Code said" and its words in mono, so nothing is hidden, and "· /login doesn't work
+  in a session: fctl signs Claude Code in." where they ask for it.
+
+**Connecting, over the session.** [Connect Claude] opens a dialog with Settings → Claude's two ways as they are there
+(the radio cards with what each gives and lacks, their steps under the chosen one), so the person needn't leave the
+session. Once the new connection works the same dialog turns into "Claude is connected", as wide as it opened rather
+than snapping narrower: the connection (its name, else its kind once, then "used for new sessions" and when a token
+runs out), "Continue the session on it now: Claude picks up the same conversation, and messages from then on run on it
+too.", [Not now] [Continue the session]. Continuing takes the session over (`POST /sessions/{id}/take-over`), or
+resumes a failed one; the transcript then shows it set up again. Opened from a /login while no refusal stands, the
+dialog is "Connect Claude", and doesn't say Claude refused anything.
+
+**Someone else's subscription.** "Ada can connect Claude again in their settings, or you can continue the session
+on your own subscription.", with the same two steps for whoever may message it: connect your Claude (done already
+when you have one), then [Continue on mine]. The step says what that means ("It runs on your subscription from then
+on"), which stands in for the take-over dialog's question. Someone who only follows the session reads what happened
+and nothing to press.
+
+**Once something settles it** (Claude answers again, the session starts again, or Claude refuses again later, whose
+card then says it), it folds into its milestone, muted, or faint red when refused again, which opens to Claude
+Code's words. Only the newest refusal that stands is a card: three refusals in a row read as one card, not three.
+
+**The line over the message box** says it where people write, as the limit's line does: "Claude refused this
+session's connection. **Connect Claude**", then "**Continue on it**" ("Continue on mine", "Resume on it"). The pill
+doesn't say *Your turn* meanwhile, and the box doesn't glow for a reply. Typing /login or /logout puts "/login
+doesn't work here: fctl signs Claude Code in. **Connect Claude**" there instead, before it is sent.
+
+**/login typed anyway.** Claude Code answers "/login isn't available in this environment."; the transcript shows "/login
+doesn't work in a session" (info, a log-in icon), "Claude Code signs in with the Claude connection fctl gives the
+session, from Settings → Claude. To sign it in again, connect Claude there, then continue the session on the new
+connection.", [Connect Claude], and Claude Code's words under it.
+
+**Edges.** The session runs on a connection the reader chose for its workspace, still marked working, and their new
+one is only the default: the second step sends them to Settings → Workspaces to choose it there, since taking over
+moves a session to the workspace's connection. The page doesn't know which connection it runs on (another person's
+session; control planes before `claude_connection`): it calls it a Claude connection, and counts a connection made
+after the refusal as the new one. Review agents' sessions and an autopilot's own show no steps: they move with what
+they work for. Finding in the page finds Claude Code's words, in the card or in a folded line, which opens.
+
+**Building one like it.** Say what most likely happened in the heading and why the obvious move (a message, the
+command the tool asks for) won't work; number the way out and tick it off from real state; do the fix where the
+problem shows, in a dialog, rather than send people elsewhere; keep the tool's own words a glance away.
 
 **Building one like it** (messages, milestones, notices)
 
@@ -705,6 +776,10 @@ it." A failed send puts the text and files back and toasts the error.
 
 **Keys.** Enter sends, Shift+Enter breaks the line, Escape leaves the box for the page's single-key
 shortcuts, and `r` on the page comes back to it. Nothing fires while an input method composes.
+
+**A connection Claude refused.** While it stands, the line above the box says so, with the next step ("Claude refused
+this session's connection. **Connect Claude**"), and typing /login there says it doesn't work in a session
+([the card](#a-claude-connection-claude-refused-claude-refusedtsx)).
 
 **An autopilot's earlier session.** There the line above the box says where the autopilot works now, and sending asks
 first, in a card over the box: send it to that session and go there, or here anyway
