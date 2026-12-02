@@ -350,8 +350,10 @@ calls folds with them.
 ### A person's message (UserMessage in transcript.tsx)
 
 **Anatomy.** A head line: the author's 20 px avatar in the rail (fctl's mark for messages from
-fctl), their name, and, where the pointer rests on the message, the time and where it came from
-("18:40 · from the CLI", "· from the Claude app"). Under it a bubble from the text column: 14.5 px
+fctl), their name, and, where the pointer rests on the message, where it came from ("from the CLI",
+"from the Claude app"). When it came is in the margin on a computer ([when each line
+came](session-view.md#when-each-line-came)); on a phone the head line has it too, where the pointer
+rests ("18:40 · from the CLI"). Under it a bubble from the text column: 14.5 px
 at line height 1.6, `bg-raised/50`, a hairline border, radius 18 px (`rounded-xl` in the tokens'
 scale) with the top left corner at 6 px, pointing at the author. Line breaks are kept as typed; long words break anywhere. Attached
 files follow: images 144 px tall and up to 320 px wide (`Thumbnail`), opening in the lightbox; videos as chips that play in a lightbox
@@ -939,7 +941,8 @@ reset in the same render rather than sliding away over the next session.
 - Images carry their file's name as `alt`; their links say "View <name>".
 - Touch: lines grow on coarse pointers; find and menu buttons are 44 px on phones. Hover styles
   apply only where a pointer can hover, so times shown on hover never show on touch screens (and
-  are left out on phones where they would take a line); a chip's remove button, which would be an
+  are left out on phones where they would take a line; the transcript's times come with a swipe
+  there instead); a chip's remove button, which would be an
   invisible tap target there, always shows on touch screens.
 - The focus goes back where it came from when the find bar closes.
 - Lines that must survive forced colors are borders.
@@ -991,8 +994,9 @@ activity". The others:
    at their first step up, and keep their line still when history loads above it.
 5. **One geometry for everything.** A 24 px rail, text at 34 px, threads hanging from icons, facts
    at the right: a long transcript reads as one calm column.
-6. **Quiet by default, detail on demand.** Times on hover, durations only when slow, outputs and
-   diffs a click away; the reader chooses how deep to go, and what they open stays open.
+6. **Quiet by default, detail on demand.** Times in the margin only where the minute changes, the
+   rest on hover, durations only when slow, outputs and diffs a click away; the reader chooses how
+   deep to go, and what they open stays open.
 7. **Calm, single-colored motion with a purpose.** Things arrive with a short rise, steps settle in
    order, signs of work shimmer in step in the accent; reduced motion keeps the meaning without the
    movement.
