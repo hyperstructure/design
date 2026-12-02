@@ -392,7 +392,8 @@ alone. When these came is in the margin on a computer, as every line's is, the o
 turn too: they keep the transcript's look, not a person's card with its own time. Their head line
 says it where the pointer rests only between a phone's width and a computer's, where the margin
 has no time; on a phone, where nothing rests and the time would take a line of its own, the swipe
-draws it in with the others.
+draws it in with the others. A comment a follow-up passed on in another minute than the message's
+keeps its own time under the pointer on a computer too: the margin says only the message's.
 
 ### Tickets (ticket.tsx)
 
