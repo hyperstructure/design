@@ -175,12 +175,15 @@ half past two. Each line says when it came (`components/session/times.tsx`,
 the looks in `styles/app.css`, `.row-time`), without the transcript turning
 into a log.
 
-- **On a computer, in the margin** left of the rail: 11 px tabular figures in
-  `ink-4`, right-aligned 12 px from the rail so that minutes line up, each at
-  the middle of its line's first line (its icon in the rail, or the first line
-  of the agent's words). Each is anchored by its right edge: one longer than
-  its clock keeps room for (a locale's longer time of day) grows to the left,
-  away from its line, rather than into it.
+- **On a computer, in the margin** left of the rail: 11 px tabular figures,
+  right-aligned 12 px from the rail so that minutes line up, each at the middle
+  of its line's first line (its icon in the rail, or the first line of the
+  agent's words). Each is anchored by its right edge: one longer than its clock
+  keeps room for (a locale's longer time of day) grows to the left, away from
+  its line, rather than into it.
+- **Quieter than the quietest ink**: `ink-4` a quarter of the way to the page,
+  15% on the light page, where `ink-4` is quieter already. The times are there
+  to look up, not to read along.
 - **Only where the minute changes.** A time shows where its minute differs from
   the line's before it; through a busy minute the margin stays quiet. The
   others show where the pointer rests on their line, or where the keyboard's
