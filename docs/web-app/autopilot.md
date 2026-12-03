@@ -109,7 +109,7 @@ the status's tone from its top left corner:
 | Its session works | **At work** (accent; the dot pings, the comet runs round its mark) | "It works in its session #7 now." / with a fresh session asked for: "It works in its session #7 now. A fresh session takes over once this turn ends." |
 | Its session starts | **Waking** (accent) | "Its session #7 is starting." |
 | It asks something | **Waiting for you** (blue) | "It asks you 2 things, and goes on with what it can meanwhile. It checks in at 14:20, unless something needs it sooner." |
-| Its session's runner went away (silent a minute, `runner_away_since`), at work or not | **Runner away** (blue) | "Its session #7 is on runner laptop, which hasn't been heard from since 14:02. It doesn't wait for it: as something next wakes it, a fresh session takes over on another runner." / with a fresh session asked for: "… A fresh session takes over on another runner now." |
+| Its session's runner went away (silent a minute, `runner_away_since`), at work or not | **Runner away** (blue) | "Its session #7 is on runner laptop, which hasn't been heard from since 14:02. It doesn't wait for it: as something next wakes it, a fresh session takes over on another runner, where one online would run it." / with a fresh session asked for: "… A fresh session takes over on another runner as soon as one online would run it." (with no other runner online, the wake waits for this one) |
 | Resting | **On** (blue) | "It checks in at 14:20, unless something needs it sooner." / "It wakes at 14:05, as it asked…" / "It wakes now for what's new." / "A fresh session takes over now." |
 | Paused | **Paused** (pink; the card's border too) | "{name} paused it 2m ago: {reason}. It wakes again once someone resumes it." / "It paused itself 2h ago: Waiting for the Stripe keys." / "fctl paused it 3h ago: {fctl's reason}" / "Someone paused it" for a person whose account is gone (`pauser` says who; "It paused" for one from before fctl kept it, whose log didn't say) |
 
@@ -402,8 +402,8 @@ says whose subscription it runs on, and a plan at its limit shows there.
   works, the turn finishes first ("A fresh session takes over once this turn ends", in the toast and the header's
   sentence until then), and what wakes it meanwhile waits for the fresh session. Its log says who asked ("Ada asked for
   a fresh session to take over"), then "Woke as someone asked for a fresh session". Not while its session's runner has
-  gone away: a turn there can't end, so it takes over now, on another runner ("A fresh session takes over on another
-  runner now").
+  gone away: a turn there can't end, so it takes over now, on another runner, where one online would run it ("A fresh session
+  takes over on another runner as soon as one would run it").
 - **Kept on its owner's subscription**: its owner's settings dialog ends with *When others change it*, a bordered
   checkbox, "Keep it on my subscription", and its line: "Those who steer it, the project's maintainers and owners (a
   workspace's: its admins), then change how much it works and resume it on your Claude plan, rather than taking it
