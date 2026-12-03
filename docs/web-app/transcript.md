@@ -581,7 +581,7 @@ as in progress meanwhile: the agent may well be working, and its events wait in 
 
 | Kind | Shows | The transcript says | The header says |
 | --- | --- | --- | --- |
-| Runner away | 10 s after the page learns of it (a host that restarts reconnects within them), or sooner, once it has been gone 60 s | "Runner <name> hasn't been heard from since 02:26." / "The agent's work shows up here when it's back, and messages you send reach the agent then." | "Runner not heard from since 02:26" |
+| Runner away | 10 s after the page learns of it (a host that restarts reconnects within them), or sooner, once it has been gone 60 s | "Runner <name> hasn't been heard from since 02:26." / "The agent's work shows up here when it's back, and messages you send reach the agent then. If it isn't back by 02:36, the session stops, and a message resumes it on another runner." In an autopilot's own session: "The autopilot doesn't wait for it: the next time something wakes it, a message you send here included, it carries on in a fresh session on another runner, where one online would run it." | "Runner not heard from since 02:26" |
 | Agent unreachable | At once (its host waited 10 s before saying so) | "Runner <name> hasn't been able to reach the agent in its sandbox since 02:26: <reason>." / "It keeps trying. The agent's work shows up here when it gets through…" | "Agent unreachable since 02:26" |
 | Sandbox paused for disk | At once | "Runner <name> has kept this session's sandbox paused since 02:26: <reason>." / "The sandbox keeps what the agent wrote. The agent carries on where it was once there is room…" | "Sandbox paused since 02:26" |
 
@@ -591,6 +591,15 @@ while work still comes through gets a notice of its own ("Runner <name> has been
 02:26: 12.3 GiB free, below the 20 GiB its host keeps free." in amber; "nearly out of disk" in red)
 with what follows. It is left out while the sandbox is paused (the stall says so) or the runner is
 away (what it said last is old news). Nothing is reported while the page's own connection is down.
+
+Under any stall, its owner gets a way out rather than wait: *Move to another runner* (a small secondary button with a
+route icon), and under it, in the faintest ink, what that keeps: "It starts again on another runner from its branch, with
+a new conversation: what it hasn't pushed stays on runner <name>." ("Runner <name> stops it first, then it starts again
+on another runner." for a sandbox paused for disk, whose runner is there). No dialog: nothing more is lost than waiting
+would. The toast says "Moving to another runner", the transcript "Moving off runner <name>" with an hourglass, and the
+session runs elsewhere within a minute (at once when its runner is offline). The session's ⋯ has the same item, between
+*Stop the session* and *Resume*, while it runs on a runner, *Stopping* included: a laptop that wakes for a moment now
+and then never gets as far as stopping it.
 
 While stalled: no caret, no shimmer, no busy marks (an hourglass instead), setup still, the rail's
 agent time stopped at when the work stopped coming, the runner's dot amber (grey while it is away). Both notices are
