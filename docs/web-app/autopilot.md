@@ -298,7 +298,9 @@ and 20 s).
   is what it waited for, so waking it is the first way, not a detour to its tab. Now, as for an earlier session:
   - **Above the message box**, in the "… is typing" line, the mark in pink (paused's tone) and "The autopilot is
     paused · your message can wake it" ("· it acts again once someone resumes it" for a reader who doesn't steer
-    it). It steps aside while the card shows, and once the reader chose to send without waking it.
+    it). It steps aside while the card shows, once the reader chose to send without waking it, and for what stands
+    in the session's way (Claude refusing its connection, signing in, a subscription at its limit), which comes
+    first: the card still asks as they send.
   - **Sending asks first**, in the same card as an earlier session's, in pink: the mark in a round pink tile, "The
     autopilot is paused" in pink, then who paused it and when as the title ("It paused itself 2 hours ago", "Noor
     Haddad paused it yesterday", "fctl paused it 3 hours ago"), its reason under a pink rule (three lines at most),
@@ -319,10 +321,13 @@ and 20 s).
       asks no more in this session until the reader leaves it.
   - Keys, closing, and a failed send are as the earlier session's card has them: a refused wake (the workspace's
     admins turned autopilots off, no Claude connection to take it over on) toasts why and leaves the message and the
-    card as they were.
+    card as they were. One that fails once the message went (its owner changed meanwhile) isn't a failed send: the
+    message stays sent, and a red toast says "Sent, but the autopilot is still paused: {why}", so that nobody sends
+    it twice. Resumed by someone else meanwhile, it simply went.
 - **The now line** doesn't say *Your turn* where it isn't the reader's: its own session at rest says **Resting** —
-  "fctl wakes it when something needs it", or while it's paused, when fctl doesn't, **Paused** — "A message from you can
-  wake it" ("It wakes once someone resumes it" for a reader who doesn't steer it); an earlier session of its own at rest says **Handed over** — "The autopilot
+  "fctl wakes it when something needs it", or while it's paused, when fctl doesn't, **Paused** — who paused it, when
+  and why ("It paused itself 2 hours ago: Waiting for the Stripe keys."; the whole of it on hover, hidden on a phone,
+  where the line above the box says it is paused); an earlier session of its own at rest says **Handed over** — "The autopilot
   works in #20 now", as fctl wakes it there, not here; a session it started that waits says **The autopilot's turn** —
   "It hears that the agent waits". All in ink, with the mark, not the blue of *your move*.
 
