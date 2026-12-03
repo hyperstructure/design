@@ -110,7 +110,7 @@ the status's tone from its top left corner:
 | Its session starts | **Waking** (accent) | "Its session #7 is starting." |
 | It asks something | **Waiting for you** (blue) | "It asks you 2 things, and goes on with what it can meanwhile. It checks in at 14:20, unless something needs it sooner." |
 | Resting | **On** (blue) | "It checks in at 14:20, unless something needs it sooner." / "It wakes at 14:05, as it asked…" / "It wakes now for what's new." / "A fresh session takes over now." |
-| Paused | **Paused** (pink; the card's border too) | "{name} paused it 2m ago: {reason}. It wakes again once someone resumes it." / "It paused itself 2h ago: Waiting for the Stripe keys." / "fctl paused it 3h ago: {fctl's reason}" (`paused_itself` tells its own pause from fctl's; "It paused" for one from before fctl kept it without a reason) |
+| Paused | **Paused** (pink; the card's border too) | "{name} paused it 2m ago: {reason}. It wakes again once someone resumes it." / "It paused itself 2h ago: Waiting for the Stripe keys." / "fctl paused it 3h ago: {fctl's reason}" / "Someone paused it" for a person whose account is gone (`pauser` says who; "It paused" for one from before fctl kept it, whose log didn't say) |
 
 Under it, the facts: whose subscription ("your" when it's yours), how many check-ins and the last, and a link to its
 session. Controls: *Wake now* and *Pause* while on, *Resume* (primary) while paused, and ⋯ (Change how it works…, *Run
