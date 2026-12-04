@@ -157,7 +157,8 @@ the menu off at its foot, and *Take off autopilot…* couldn't be reached.
   paused autopilot for nothing, so an answer, a secret or a no waits unheard until someone resumes it, and an
   autopilot that paused itself to wait for people waits for just that. Before fctl#682, the answer went, the
   ask closed, the toast said "Answered: it hears now", and nothing woke. Now, as a message to its session does (below),
-  for everyone who replies: only those who steer it answer (others see who does, above), and they may resume it:
+  for everyone who replies: only those who steer it answer (others read "The project's maintainers and owners
+  answer it.", or "The workspace's admins answer it."), and they may resume it:
   - The line under the answer says so in pink's tone: the mark, "It's paused, so it hears your answer once resumed:
     sending asks whether to wake it now." (then the files sentence); the secret's line ends "It's paused: saving asks
     whether to wake it now." The answer's line steps aside while the card shows, which says it all; the secret's stays,
