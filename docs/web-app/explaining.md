@@ -688,8 +688,9 @@ connection lets agents read something, put what they read at the top, as a sente
 **Purpose.** Turn on agents that review every new commit of the project's pull requests, on an owner's Claude
 subscription, and follow the reviews they ran.
 
-**The intro**, only while review agents were never on and no review exists: text on the left, the preview in a
-320 px column on the right from 768 px, centered on each other.
+**The intro**, only while review agents are off and no review exists (before they were first on, or when they were
+turned off before their first review): text on the left, the preview in a 320 px column on the right from 768 px,
+centered on each other.
 
 - Headline "A review of every new commit". Lead, from the project's facts: "When a pull request in acme/web opens or
   gets a new commit, a review agent reads it and posts what it finds there, in one review, with a check on the
@@ -702,9 +703,8 @@ subscription, and follow the reviews they ran.
   when there's nothing to point out, and stays neutral when there is: acting on it is up to you."
 - Action: [Turn on review agents] (primary, large) beside "They run on your Claude subscription. / Another owner can
   take them over." The person they run for, who turned them off themselves, gets it too. Everyone else reads "The
-project's owners turn them on, on their Claude subscription." A problem
-  the control plane reports shows here in an info banner ("This instance has no GitHub App, so nothing reviews pull
-  requests. Its admins set one up first.").
+  project's owners turn them on, on their Claude subscription." A problem the control plane reports shows here in an
+  info banner ("This instance has no GitHub App, so nothing reviews pull requests. Its admins set one up first.").
 
 **The preview**: the review as GitHub will show it. A header with the app reviews would post as, its real name and
 logo where every repository's reviews post as one app, else fctl's mark: "fctl-review reviewed". A file path
