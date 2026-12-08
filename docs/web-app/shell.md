@@ -167,9 +167,9 @@ rail has one there too, and one between workspaces.
   ring; when it wakes next while it rests, an alarm clock and the time (or the day, a day or
   more off) in `ink-4`; *Paused* in `pink`, with the line dimmed to `ink-4`. What it asks you
   takes that place: a blue question icon and count, a link of its own to the Autopilot tab, where
-  people answer. The tooltip says it in a sentence ("Resting: it wakes at 22:56, unless something
-  needs it sooner."), and screen readers hear the same. Its own session stays off the session
-  lists, so this line is the way to it from anywhere.
+  people answer. The tooltip says it in a sentence ("Resting: the autopilot wakes at 22:56, unless
+  something needs it sooner."), and screen readers hear the same. Its own session stays off the
+  session lists, so this line is the way to it from anywhere.
 - **The project the page is about.** That is the project of its own page, of a session's page,
   or of the pull requests page scoped to it. It opens into its own Pull requests link with a
   count, a divider, then its sessions. For a session no list holds, the sidebar reads the
