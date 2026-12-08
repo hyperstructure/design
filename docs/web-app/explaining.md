@@ -701,7 +701,8 @@ subscription, and follow the reviews they ran.
   "When a new commit fixes what it found, it marks its finding fixed and resolves the thread." / "Its check passes
   when there's nothing to point out, and stays neutral when there is: acting on it is up to you."
 - Action: [Turn on review agents] (primary, large) beside "They run on your Claude subscription. / Another owner can
-  take them over." Everyone else reads "The project's owners turn them on, on their Claude subscription." A problem
+  take them over." The person they run for, who turned them off themselves, gets it too. Everyone else reads "The
+project's owners turn them on, on their Claude subscription." A problem
   the control plane reports shows here in an info banner ("This instance has no GitHub App, so nothing reviews pull
   requests. Its admins set one up first.").
 
@@ -721,7 +722,9 @@ effort. They skip acme/docs. Drafts wait until they're marked ready for review. 
 request up at the end of its description. Their findings reach the agent that opened the pull request for up to 3
 review rounds before fctl pauses for a person." and who waits. Like drafts, the rounds are said only when they differ
 from the default (five). Buttons: [Review a pull request] for people who start
-sessions, [Settings ⌄] for owners. A line under it says which app posts on GitHub and why ("On GitHub they post as
+sessions, [Settings ⌄] for owners. The person they run for, when they don't own the project, gets [Turn off] in
+its place, and while off [Turn on] again, as they were, once they turned them off themselves and nobody changed them
+since (the control plane allows them no more; an autopilot acting as them may do the same). A line under it says which app posts on GitHub and why ("On GitHub they post as
 fctl-review, apart from what your agents write as fctl-sh."), with [Install fctl-review] where it doesn't reach.
 
 **The settings** fold open under the card, for owners:
