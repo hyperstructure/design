@@ -122,9 +122,9 @@ works…, *Run autopilot on your subscription…* for those it doesn't run for, 
 a fresh session* while on with a session, *Move the autopilot's session to another runner* while that session runs on
 one, Take off autopilot… in red). *Run autopilot on your subscription…* asks first, "Run the autopilot on your
 subscription?": "From now on the autopilot runs on your Claude subscription and acts as you: its own sessions and those
-it starts. It no longer runs on {owner}'s." [Cancel] [Run on my subscription]. It wakes at once to move, and the log
-says "Woke as the autopilot was moved to another Claude subscription". Its own session (unless at work) goes on the new
-owner's connection, where Claude continues its conversation. Of the sessions it started, those paused on a usage limit
+it starts. It no longer runs on {owner}'s Claude subscription." [Cancel] [Run on my subscription]. It wakes at once
+to move, and the log says "Woke as the autopilot was moved to another Claude subscription". Its own session (unless at
+work) goes on the new owner's connection, where Claude continues its conversation. Of the sessions it started, those paused on a usage limit
 start again there at once, and those queued, stopping, or stopped in the last week start there when they next start (at
 most 25 a wake, the rest at later wakes); those at work or waiting for a message finish their run where they are. Its
 owner choosing or connecting another connection moves it the same way. A problem (its owner can't run it any more, the
