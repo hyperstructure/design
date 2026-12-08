@@ -364,6 +364,10 @@ turns it `accent/70` with a 3 px `accent-soft` halo; `aria-invalid` makes it `da
   and offer to save what is typed there. Spellcheck is off too (some browsers send text away).
 - `Textarea` grows with its text from 2 to 14 rows; `bare` drops the frame for composers. Browsers
   count an empty textarea's placeholder in its height, so a long one grows it until the first key.
+- On a Mac, `Input` and `Textarea` take Home and End themselves: macOS has them scroll the page,
+  even from a text box (on an external keyboard; a MacBook's has neither key). Home and End go to
+  the start or end of the line as shown, where a long one wraps, Shift extending the selection, and
+  with ⌘ or Ctrl to the start or end of the whole text. Other systems keep their browsers' own.
 - `TextareaControls` is the row under a bare textarea (over it, controls would cover the end of the
   text once it scrolls). A press between the controls focuses the textarea; presses on controls, and
   in lists they opened (`[popover]`), stay theirs.
