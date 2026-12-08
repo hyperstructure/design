@@ -124,13 +124,13 @@ one, Take off autopilot… in red). *Run autopilot on your subscription…* asks
 subscription?": "From now on the autopilot runs on your Claude subscription and acts as you: its own sessions and those
 it starts. It no longer runs on {owner}'s Claude subscription." [Cancel] [Run on my subscription]. It wakes at once
 to move, and the log says "Woke as the autopilot was moved to another Claude subscription". Its own session (unless at
-work) goes on the new owner's connection, where Claude continues its conversation. Of the sessions it started, those paused on a usage limit
-start again there at once, and those queued, stopping, or stopped in the last week start there when they next start (at
-most 25 a wake, the rest at later wakes); those at work or waiting for a message finish their run where they are. Its
-owner choosing or connecting another connection moves it the same way. A problem (its owner can't run it any more, the
-plan is at its limit) shows in an amber strip across the card's foot. The card clips nothing (no `overflow-hidden`): its
-⋯ menu hangs past its foot, over what follows, and the wash and the strip round their own corners. Clipped, the card cut
-the menu off at its foot, and *Take off autopilot…* couldn't be reached.
+work) goes on the new owner's connection, where Claude continues its conversation. Of the sessions it started, those
+paused on a usage limit start again there at once, and those queued, stopping, or stopped in the last week start there
+when they next start (at most 25 a wake, the rest at later wakes); those at work or waiting for a message finish their
+run where they are. Its owner choosing or connecting another connection moves it the same way. A problem (its owner
+can't run it any more, the plan is at its limit) shows in an amber strip across the card's foot. The card clips nothing
+(no `overflow-hidden`): its ⋯ menu hangs past its foot, over what follows, and the wash and the strip round their own
+corners. Clipped, the card cut the menu off at its foot, and *Take off autopilot…* couldn't be reached.
 
 **The autopilot asks you** (with a blue count): a card per ask, the blue gradient of the session view's question card.
 
