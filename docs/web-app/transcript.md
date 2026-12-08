@@ -836,8 +836,15 @@ back. A card in the info blue (a soft blue wash from its top, a blue border, a r
 agent asks you" and how long ago ("4m"), the question at 15 px, its offered answers as pill
 buttons, and how to answer: "Or write your own answer below. Any reply answers it.", "Your next
 message answers it.", or, for people who can't message, "The people who can message the agent
-answer it." A click sends that answer as the reply; its pill fills and spins while it goes. The
-card rises in, and a new question mounts anew. In the transcript the question stays as "Asked you".
+answer it." A click sends that answer as the reply; its pill fills and spins while it goes. Those
+who can message the agent also get a quiet **Dismiss** at the right of that line, a text button in
+`ink-3` that fills with `hover`, for a question they won't answer: it puts the question away for
+everyone without a message, so the agent isn't woken ("Dismissed. The agent isn't woken."), and
+the transcript says who did ("Ada dismissed the question without answering it."). It asks for no
+confirmation, since nothing is lost: the agent can ask again, and anyone can still write to it. It
+spins while it goes, and the answers wait. It dismisses only the question the card shows: one the
+agent asked since stays, with an error toast. The card rises in, and a new question mounts anew. In
+the transcript the question stays as "Asked you".
 
 ### The review footer (components/review.tsx)
 

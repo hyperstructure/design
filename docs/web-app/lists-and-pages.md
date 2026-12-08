@@ -367,7 +367,7 @@ Row actions follow how often the row is used:
 - At the end: up to three starters' faces and the time (Updated, Merged or Closed in its tooltip, by tab).
 - On a phone the dots between facts go and gaps separate them; the review, the size and the faces are hidden.
 
-**Answering from the list.** When a session's agent asks something, the row carries its question in a blue-tinted card under it (three lines at most, its time at the right), with the answers the agent offers as pill buttons that send the answer as the reply ("Sent to shop#231: the agent reads it at its next step"), and "Answer otherwise" (or "Answer in the session"). Someone who can't message the agent gets no answer buttons and "Open the session". Answered, the row moves on as the feed reports it.
+**Answering from the list.** When a session's agent asks something, the row carries its question in a blue-tinted card under it (three lines at most, its time at the right), with the answers the agent offers as pill buttons that send the answer as the reply ("Sent to shop#231: the agent reads it at its next step"), and "Answer otherwise" (or "Answer in the session"), then "Dismiss", which puts the question away unanswered without waking the agent, as the question card's does. Someone who can't message the agent gets no answer buttons and no Dismiss, only "Open the session". Answered, the row moves on as the feed reports it.
 
 **Keyboard.** `j` and `k` (or the arrows) move through the rows and repeat when held; Enter opens the session; `o` opens the pull request on GitHub; `c` copies its link ("Copied the link to acme/shop#12"); `/` filters. The arrows only move within the list once a row has the focus, so they scroll the page everywhere else. Tabs take the arrows, Home and End.
 
