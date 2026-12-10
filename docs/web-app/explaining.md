@@ -1275,12 +1275,18 @@ lays the trade-offs out before the steps.
   a sign-in's token lasts. Use it where you trust everyone who can message your agents."
 - **Guides that tick themselves off** (`Step`: numbered 24 px circles joined by a line, turning into accent checks as
   the state comes true). Pasting: "Create a token" ("On any machine with Claude Code. It opens claude.ai to sign in,
-  then prints a token that starts with sk-ant-oat01-."), done once something is pasted; "Paste it here". Signing in:
-  "Start the sign-in", "Approve on claude.ai" ("The link shows here once Claude Code is ready."), "Paste the code
-  claude.ai shows" (Finish waits for a code with a #), with "Starting Claude Code in a sandbox…" and "Verifying with
-  Claude…" as status lines. On runners: create, keep it on the runner (where it's kept, who can read it), then "Check
-  your runners", a live list ("Updates as your runners report", a pulsing dot) saying per runner "Keeps your token",
-  "No token yet" or "Update its fctl first", and only then [Use the token on my runners].
+  then prints a token that starts with sk-ant-oat01-."), done once something is pasted; "Paste it here", which takes
+  the whitespace out of what is pasted (the line breaks and indents of a terminal that wrapped the token) and, while
+  what is left isn't a whole token (`sk-ant-oat01-` and 100 to 120 characters in all), keeps Connect off and says why
+  in danger text under the field ("A token from claude setup-token has 100 to 120 characters, and this has 80: copy
+  all of it, from sk-ant-oat01- to its end, and paste it once."), as the control plane would. The placeholder
+  sk-ant-oat01-proxy-managed, which claude setup-token prints in a sandbox such as sbx, gets its own reason: run it
+  directly on the machine, with the line that installs Claude Code there. Signing in: "Start the sign-in", "Approve on
+  claude.ai" ("The link shows here once Claude Code is ready."), "Paste the code claude.ai shows" (Finish waits for a
+  code with a #), with "Starting Claude Code in a sandbox…" and "Verifying with Claude…" as status lines. On runners:
+  create, keep it on the runner (where it's kept, who can read it), then "Check your runners", a live list ("Updates
+  as your runners report", a pulsing dot) saying per runner "Keeps your token", "No token yet" or "Update its fctl
+  first", and only then [Use the token on my runners].
 - **The warning before risk.** When a sign-in runs on a runner that isn't yours, a warn banner appears inside step 1,
   before anything is approved: "This sign-in runs on {runner}, {owner}'s runner that runs your sessions, because none
   of yours is online. Its machine sees your Claude login's long-lived tokens as they pass to fctl: it could keep
