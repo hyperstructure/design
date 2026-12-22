@@ -459,8 +459,9 @@ Needs sort by rank, then newest first, by when each began to need the person.
   28 px at an edge with more past it, and less as the end comes near, so the fade follows the
   scroll and needs no animation (`scroll-fade`, `lib/scroll-fade.ts`). The box and its ring don't
   fade. Going to a session it lists, by G then N, ⌘K or any link, glides to its row, clear of the
-  fade (it jumps under reduced motion; in a low window the whole column moves), and Tab brings the
-  row it focuses into view. The box itself takes no Tab stop (`tabIndex={-1}`): Firefox gives one
+  fade (it jumps under reduced motion), and Tab brings the row it focuses into view. In a low window
+  the whole column moves instead, unless it shows the session already, under its project: the
+  link just followed there would scroll away. The box itself takes no Tab stop (`tabIndex={-1}`): Firefox gives one
   to anything that scrolls, and the fade hides its focus ring. Otherwise the
   list stays where the reader left it: opening an autopilot's question doesn't move it. The page
   behind doesn't scroll when the list ends. Find the session's row by its id, not by
@@ -1102,13 +1103,9 @@ it was closed, again and again (fctl#274, #350, #514, #515), and nobody has watc
 Found reading the code and not yet confirmed on a device. They are not decisions: they describe
 what the code does now. Fix one when you're near it, and don't copy it.
 
-- **Marking the current page.**
-  - `HERE` is a background and an inset shadow, both of which forced colors (Windows' contrast
-    themes) drop. Lines and rings that must survive should be borders or outlines, as the app's
-    focus rings are.
-  - The Agent Floor's row doesn't carry `aria-current="page"` on the Agent Floor. The router's
-    `Link` gives it to the others that lead to the page open: session, project, workspace and
-    Admin rows, and Needs you's.
+- **Marking the current page.** `HERE` is a background and an inset shadow, both of which forced
+  colors (Windows' contrast themes) drop. Lines and rings that must survive should be borders or
+  outlines, as the app's focus rings are.
 - **Invisible but tappable buttons.** The workspace header's "+" and fold chevron, and a
   project's "Change its icon", are `opacity-0` hover reveals with no
   `[@media(hover:none)]:hidden`. On touch screens they are invisible but still take taps.
