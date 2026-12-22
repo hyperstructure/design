@@ -458,14 +458,15 @@ Needs sort by rank, then newest first, by when each began to need the person.
   height](#sharing-the-height), and the pill still counts all of it. The rows fade over the last
   28 px at an edge with more past it, and less as the end comes near, so the fade follows the
   scroll and needs no animation (`scroll-fade`, `lib/scroll-fade.ts`). The box and its ring don't
-  fade. Going to a session it lists, by G then N, ⌘K or any link, glides to its row, clear of the
-  fade (it jumps under reduced motion), and Tab brings the row it focuses into view. In a low window
-  the whole column moves instead, unless it shows the session already, under its project: the
-  link just followed there would scroll away. The box itself takes no Tab stop (`tabIndex={-1}`): Firefox gives one
-  to anything that scrolls, and the fade hides its focus ring. Otherwise the
-  list stays where the reader left it: opening an autopilot's question doesn't move it. The page
-  behind doesn't scroll when the list ends. Find the session's row by its id, not by
-  `aria-current`, which every question of an autopilot has while its tab is open.
+  fade. The page behind doesn't scroll when the list ends.
+- **What moves a long list.** Going to a session it lists, by G then N, ⌘K or any link, glides to
+  its row, clear of the fade (it jumps under reduced motion). Otherwise the list stays where the
+  reader left it: opening an autopilot's question doesn't move it. Find the session's row by its
+  id, not by `aria-current`, which every question of an autopilot has while its tab is open.
+  - In a low window the whole column moves instead, unless it shows the session already, under its
+    project: the link just followed there would scroll away.
+  - Tab brings the row it focuses into view. The box itself takes no Tab stop (`tabIndex={-1}`):
+    Firefox gives one to anything that scrolls, and the fade hides its focus ring.
 - **A need's row.**
   - The project's 26 px icon tile.
   - The session's title (13 px), with the need's age at the right: "now", "5m", "2h", "3d"
