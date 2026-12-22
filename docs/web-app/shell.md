@@ -40,9 +40,11 @@ instance requires two-factor sign-in and the person hasn't set it up. `AppShell`
 - app-wide hooks: the live feed, push subscription and notification clicks, the global
   shortcuts, and a one-time notice that the person's picture is now their Gravatar.
 
-**Breakpoint.** There is one, `md` (768 px, `48rem`). From there up, the sidebar sits beside the
-page and can be resized and folded. Below it, the sidebar is a drawer, a top bar holds the menu
-button, and nothing folds.
+**Breakpoint.** There is one for the width, `md` (768 px, `48rem`). From there up, the sidebar sits
+beside the page and can be resized and folded. Below it, the sidebar is a drawer, a top bar holds
+the menu button, and nothing folds. The height matters too, inside the sidebar only: in a window
+under 600 px high its views and workspaces scroll as one column, as in the drawer (the `roomy`
+variant, [sharing the height](#sharing-the-height)).
 
 **Stacking order.** Sticky bars are z-10, the shade z-20, the drawer z-30, menus z-40, the
 palette, toasts and sequence hint z-50, and the band over the status bar (`body::before` in
@@ -108,12 +110,26 @@ The order runs from views that span everything, to places, to settings and ident
 foot. The code describes it as "the Agent Floor, what needs you and the pull requests ready for
 review at the top; then each workspace with its projects, each with its icon, its sessions at
 work and those that ended in the last hour". Search and the foot never scroll out of reach. On
-a computer or tablet only the middle nav scrolls (`md:min-h-0 md:overflow-y-auto`), so the views
-stay too. On a phone the views scroll with the workspaces instead (one scrolling column around
-both, `max-md:overflow-y-auto`): Needs you, open, can be as tall as half the drawer, which left
-the workspaces a sliver to scroll in (fctl#501). A hairline
+a computer or tablet the views' own rows stay too: Needs you's list and the workspaces each
+scroll on their own once they don't both fit ([sharing the height](#sharing-the-height)). On a
+phone the views scroll with the workspaces instead, in one column: Needs you, open, can be as
+tall as half the drawer, which left the workspaces a sliver to scroll in (fctl#501). A window
+under 600 px high, too low to divide, scrolls as one column too. A hairline
 (`border-t border-line`) sits over the foot, where the nav scrolls away under it; the folded
 rail has one there too, and one between workspaces.
+
+### Sharing the height
+
+Needs you's list and the workspaces can each be longer than the sidebar. The list used to keep
+its whole height, and with a dozen things in it ran over Admin, Settings and the person's name.
+
+- **Half each, or what the other doesn't need.** The views' own rows come first (110 px). What
+  is left is divided evenly, until one of the two has all it holds; the other takes the rest. A
+  short list costs the workspaces nothing, and two projects leave a long list most of the room.
+- **How.** A grid's rows grow alike up to their content by themselves:
+  `minmax(6.875rem, max-content) minmax(0, auto)`, with no measuring. The list's box shrinks
+  inside its row, through `min-h-0` on every flex and grid parent.
+- **When.** The `roomy` variant (`styles/app.css`): from 768 px wide and 600 px high.
 
 ### Sizes, type and colors
 
@@ -313,7 +329,7 @@ around the pointer, and a click sends a burst.
 | Row colors and fills | 150 ms |
 | Hover-revealed buttons | fade in over 150 ms |
 | Chevrons | rotate 90° over 200 ms ease-out |
-| Needs you's list | opens over 200 ms ease-out (`grid-template-rows` from `0fr` to `1fr`) |
+| Needs you's list | opens over 200 ms ease-out (`grid-template-rows` from `0fr auto` to `1fr auto`, the list across both rows: with the first row alone, a list capped at its room came apart from the row below as it moved) |
 | Folding | width and the page's padding animate together, 200 ms ease-out; a resize drag follows the pointer with no transition |
 | Lifting | scale and shadow over 150 ms; neighbors and the dropped row glide 220 ms |
 
@@ -365,7 +381,8 @@ remaining animation to 0.01 ms.
 
 - [ ] Views that span everything first, then places, with settings and identity at the foot.
       Only the middle scrolls: on a phone the views with the places, so an open list of what
-      needs you doesn't squeeze them.
+      needs you doesn't squeeze them; beside the page, that list and the places apart.
+- [ ] Every list that can grow has a limit to its height. Try it with forty items.
 - [ ] The person sets the order. Rows hold their places as their state changes, and finished
       things leave on a known schedule.
 - [ ] Paint at once from a validated, versioned, per-user copy, and never claim "empty" before
@@ -437,6 +454,19 @@ Needs sort by rank, then newest first, by when each began to need the person.
 - **List.** It opens in place and starts open. Whether it is open is kept per browser
   (`fctl:needs-open`). It sits in an inset box (`bg-sunken/50`, `rounded-lg`, 4 px padding, a
   1 px `line` ring).
+- **A long list** scrolls inside its box, which takes its [share of the
+  height](#sharing-the-height), and the pill still counts all of it. The rows fade over the last
+  28 px at an edge with more past it, and less as the end comes near, so the fade follows the
+  scroll and needs no animation (`scroll-fade`, `lib/scroll-fade.ts`). The box and its ring don't
+  fade. The page behind doesn't scroll when the list ends.
+- **What moves a long list.** Going to a session it lists, by G then N, ⌘K or any link, glides to
+  its row, clear of the fade (it jumps under reduced motion). Otherwise the list stays where the
+  reader left it: opening an autopilot's question doesn't move it. Find the session's row by its
+  id, not by `aria-current`, which every question of an autopilot has while its tab is open.
+  - In a low window the whole column moves instead, unless it shows the session already, under its
+    project: the link just followed there would scroll away.
+  - Tab brings the row it focuses into view. The box itself takes no Tab stop (`tabIndex={-1}`):
+    Firefox gives one to anything that scrolls, and the fade hides its focus ring.
 - **A need's row.**
   - The project's 26 px icon tile.
   - The session's title (13 px), with the need's age at the right: "now", "5m", "2h", "3d"
@@ -1074,12 +1104,9 @@ it was closed, again and again (fctl#274, #350, #514, #515), and nobody has watc
 Found reading the code and not yet confirmed on a device. They are not decisions: they describe
 what the code does now. Fix one when you're near it, and don't copy it.
 
-- **Marking the current page.**
-  - `HERE` is a background and an inset shadow, both of which forced colors (Windows' contrast
-    themes) drop. Lines and rings that must survive should be borders or outlines, as the app's
-    focus rings are.
-  - Only the Pull requests links and the rail's links carry `aria-current="page"`. Session,
-    project, workspace, Agent Floor and Settings rows don't.
+- **Marking the current page.** `HERE` is a background and an inset shadow, both of which forced
+  colors (Windows' contrast themes) drop. Lines and rings that must survive should be borders or
+  outlines, as the app's focus rings are.
 - **Invisible but tappable buttons.** The workspace header's "+" and fold chevron, and a
   project's "Change its icon", are `opacity-0` hover reveals with no
   `[@media(hover:none)]:hidden`. On touch screens they are invisible but still take taps.
