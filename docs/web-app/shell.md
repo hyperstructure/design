@@ -40,9 +40,11 @@ instance requires two-factor sign-in and the person hasn't set it up. `AppShell`
 - app-wide hooks: the live feed, push subscription and notification clicks, the global
   shortcuts, and a one-time notice that the person's picture is now their Gravatar.
 
-**Breakpoint.** There is one, `md` (768 px, `48rem`). From there up, the sidebar sits beside the
-page and can be resized and folded. Below it, the sidebar is a drawer, a top bar holds the menu
-button, and nothing folds.
+**Breakpoint.** There is one for the width, `md` (768 px, `48rem`). From there up, the sidebar sits
+beside the page and can be resized and folded. Below it, the sidebar is a drawer, a top bar holds
+the menu button, and nothing folds. The height matters too, inside the sidebar only: in a window
+under 600 px high its views and workspaces scroll as one column, as in the drawer (the `roomy`
+variant, [sharing the height](#sharing-the-height)).
 
 **Stacking order.** Sticky bars are z-10, the shade z-20, the drawer z-30, menus z-40, the
 palette, toasts and sequence hint z-50, and the band over the status bar (`body::before` in
@@ -456,9 +458,11 @@ Needs sort by rank, then newest first, by when each began to need the person.
   height](#sharing-the-height), and the pill still counts all of it. The rows fade over the last
   28 px at an edge with more past it, and less as the end comes near, so the fade follows the
   scroll and needs no animation (`scroll-fade`, `lib/scroll-fade.ts`). The box and its ring don't
-  fade. Tab and G then N bring a row into view clear of the fade; G then N glides there, or jumps
-  under reduced motion. Otherwise the list stays where the reader left it, and the page behind
-  doesn't scroll when it ends.
+  fade. Going to a session it lists, by G then N, ⌘K or any link, glides to its row, clear of the
+  fade (it jumps under reduced motion), and Tab brings the row it focuses into view. Otherwise the
+  list stays where the reader left it: opening an autopilot's question doesn't move it. The page
+  behind doesn't scroll when the list ends. Find the session's row by its id, not by
+  `aria-current`, which every question of an autopilot has while its tab is open.
 - **A need's row.**
   - The project's 26 px icon tile.
   - The session's title (13 px), with the need's age at the right: "now", "5m", "2h", "3d"
@@ -1100,8 +1104,9 @@ what the code does now. Fix one when you're near it, and don't copy it.
   - `HERE` is a background and an inset shadow, both of which forced colors (Windows' contrast
     themes) drop. Lines and rings that must survive should be borders or outlines, as the app's
     focus rings are.
-  - Only the Pull requests links and the rail's links carry `aria-current="page"`. Session,
-    project, workspace, Agent Floor and Settings rows don't.
+  - The Agent Floor's row doesn't carry `aria-current="page"` on the Agent Floor. The router's
+    `Link` gives it to the others that lead to the page open: session, project, workspace and
+    Admin rows, and Needs you's.
 - **Invisible but tappable buttons.** The workspace header's "+" and fold chevron, and a
   project's "Change its icon", are `opacity-0` hover reveals with no
   `[@media(hover:none)]:hidden`. On touch screens they are invisible but still take taps.
