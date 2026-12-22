@@ -329,7 +329,7 @@ around the pointer, and a click sends a burst.
 | Row colors and fills | 150 ms |
 | Hover-revealed buttons | fade in over 150 ms |
 | Chevrons | rotate 90° over 200 ms ease-out |
-| Needs you's list | opens over 200 ms ease-out (`grid-template-rows` from `0fr` to `1fr`) |
+| Needs you's list | opens over 200 ms ease-out (`grid-template-rows` from `0fr auto` to `1fr auto`, the list across both rows: with the first row alone, a list capped at its room came apart from the row below as it moved) |
 | Folding | width and the page's padding animate together, 200 ms ease-out; a resize drag follows the pointer with no transition |
 | Lifting | scale and shadow over 150 ms; neighbors and the dropped row glide 220 ms |
 
@@ -459,7 +459,9 @@ Needs sort by rank, then newest first, by when each began to need the person.
   28 px at an edge with more past it, and less as the end comes near, so the fade follows the
   scroll and needs no animation (`scroll-fade`, `lib/scroll-fade.ts`). The box and its ring don't
   fade. Going to a session it lists, by G then N, ⌘K or any link, glides to its row, clear of the
-  fade (it jumps under reduced motion), and Tab brings the row it focuses into view. Otherwise the
+  fade (it jumps under reduced motion; in a low window the whole column moves), and Tab brings the
+  row it focuses into view. The box itself takes no Tab stop (`tabIndex={-1}`): Firefox gives one
+  to anything that scrolls, and the fade hides its focus ring. Otherwise the
   list stays where the reader left it: opening an autopilot's question doesn't move it. The page
   behind doesn't scroll when the list ends. Find the session's row by its id, not by
   `aria-current`, which every question of an autopilot has while its tab is open.
